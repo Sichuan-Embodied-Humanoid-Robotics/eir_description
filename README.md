@@ -231,8 +231,6 @@ python3 -m mujoco.viewer --mjcf=aiq11_pro_description/urdf/aiq11_pro.xml
 
 两份 URDF 的 `leg_1 / leg_2 / leg_3 / wheel` 角速度上限为 14.66 / 14.66 / 8.98 / 15.60 rad/s。三套 MJCF 用关节的 `user[0]` 记录相同数值。控制器需要主动执行限速，MuJoCo 不会自动按该字段限速。
 
-**轮足版膝关节**的 URDF 暂保留 150 N·m。MJCF 按附加减速级建模，关节力矩范围为 ±245 N·m。需要与 URDF 一致时，请在控制器中将膝关节输出限制在 ±150 N·m。实机允许的峰值仍待确认。
-
 ---
 
 ### EQR12 点足四足 (eqr12_description)

@@ -218,7 +218,7 @@
     <parent link="base_link"/>
     <child link="fl_leg_l1"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.785" upper="0.785" effort="130" velocity="20"/>
+    <limit lower="-0.785" upper="0.785" effort="130" velocity="14.66"/>
   </joint>
   <link name="fl_leg_l2">
     <inertial>
@@ -258,7 +258,7 @@
     <parent link="fl_leg_l1"/>
     <child link="fl_leg_l2"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.988" upper="1.457" effort="150" velocity="20"/>
+    <limit lower="-3.988" upper="1.457" effort="150" velocity="14.66"/>
   </joint>
   <link name="fl_leg_l3">
     <inertial>
@@ -306,7 +306,7 @@
     <parent link="fl_leg_l2"/>
     <child link="fl_leg_l3"/>
     <axis xyz="0 1 0"/>
-    <limit lower="0" upper="1.745" effort="150" velocity="20"/>
+    <limit lower="0" upper="1.745" effort="245" velocity="8.98"/>
   </joint>
   <link name="fl_foot_l0">
     <inertial>
@@ -369,7 +369,7 @@
     <parent link="fl_foot_l0"/>
     <child link="fl_wheel_l0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1000000" upper="1000000" effort="60" velocity="1000"/>
+    <limit lower="-1000000" upper="1000000" effort="60" velocity="15.60"/>
   </joint>
   <link name="fr_leg_l1">
     <inertial>
@@ -396,7 +396,7 @@
     <parent link="base_link"/>
     <child link="fr_leg_l1"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.785" upper="0.785" effort="130" velocity="20"/>
+    <limit lower="-0.785" upper="0.785" effort="130" velocity="14.66"/>
   </joint>
   <link name="fr_leg_l2">
     <inertial>
@@ -436,7 +436,7 @@
     <parent link="fr_leg_l1"/>
     <child link="fr_leg_l2"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.988" upper="1.457" effort="150" velocity="20"/>
+    <limit lower="-3.988" upper="1.457" effort="150" velocity="14.66"/>
   </joint>
   <link name="fr_leg_l3">
     <inertial>
@@ -484,7 +484,7 @@
     <parent link="fr_leg_l2"/>
     <child link="fr_leg_l3"/>
     <axis xyz="0 1 0"/>
-    <limit lower="0" upper="1.745" effort="150" velocity="20"/>
+    <limit lower="0" upper="1.745" effort="245" velocity="8.98"/>
   </joint>
   <link name="fr_foot_l0">
     <inertial>
@@ -547,7 +547,7 @@
     <parent link="fr_foot_l0"/>
     <child link="fr_wheel_l0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1000000" upper="1000000" effort="60" velocity="1000"/>
+    <limit lower="-1000000" upper="1000000" effort="60" velocity="15.60"/>
   </joint>
   <link name="hl_leg_l1">
     <inertial>
@@ -574,7 +574,7 @@
     <parent link="base_link"/>
     <child link="hl_leg_l1"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.785" upper="0.785" effort="130" velocity="20"/>
+    <limit lower="-0.785" upper="0.785" effort="130" velocity="14.66"/>
   </joint>
   <link name="hl_leg_l2">
     <inertial>
@@ -614,7 +614,7 @@
     <parent link="hl_leg_l1"/>
     <child link="hl_leg_l2"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.988" upper="1.457" effort="150" velocity="20"/>
+    <limit lower="-3.988" upper="1.457" effort="150" velocity="14.66"/>
   </joint>
   <link name="hl_leg_l3">
     <inertial>
@@ -662,7 +662,7 @@
     <parent link="hl_leg_l2"/>
     <child link="hl_leg_l3"/>
     <axis xyz="0 1 0"/>
-    <limit lower="0" upper="1.745" effort="150" velocity="20"/>
+    <limit lower="0" upper="1.745" effort="245" velocity="8.98"/>
   </joint>
   <link name="hl_foot_l0">
     <inertial>
@@ -725,7 +725,7 @@
     <parent link="hl_foot_l0"/>
     <child link="hl_wheel_l0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1000000" upper="1000000" effort="60" velocity="1000"/>
+    <limit lower="-1000000" upper="1000000" effort="60" velocity="15.60"/>
   </joint>
   <link name="hr_leg_l1">
     <inertial>
@@ -752,7 +752,7 @@
     <parent link="base_link"/>
     <child link="hr_leg_l1"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.785" upper="0.785" effort="130" velocity="20"/>
+    <limit lower="-0.785" upper="0.785" effort="130" velocity="14.66"/>
   </joint>
   <link name="hr_leg_l2">
     <inertial>
@@ -792,7 +792,7 @@
     <parent link="hr_leg_l1"/>
     <child link="hr_leg_l2"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.988" upper="1.457" effort="150" velocity="20"/>
+    <limit lower="-3.988" upper="1.457" effort="150" velocity="14.66"/>
   </joint>
   <link name="hr_leg_l3">
     <inertial>
@@ -840,7 +840,7 @@
     <parent link="hr_leg_l2"/>
     <child link="hr_leg_l3"/>
     <axis xyz="0 1 0"/>
-    <limit lower="0" upper="1.745" effort="150" velocity="20"/>
+    <limit lower="0" upper="1.745" effort="245" velocity="8.98"/>
   </joint>
   <link name="hr_foot_l0">
     <inertial>
@@ -903,7 +903,7 @@
     <parent link="hr_foot_l0"/>
     <child link="hr_wheel_l0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1000000" upper="1000000" effort="60" velocity="1000"/>
+    <limit lower="-1000000" upper="1000000" effort="60" velocity="15.60"/>
   </joint>
   <link name="lidar_l1">
     <inertial>

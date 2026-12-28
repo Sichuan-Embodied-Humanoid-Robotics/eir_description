@@ -109,6 +109,24 @@ python3 -m mujoco.viewer --mjcf=aiq11_pro_description/urdf/aiq11_pro.xml
 | `aiq01_simplified.xml` | MJCF | MuJoCo 简化版，25 自由度，适用于强化学习训练 |
 | `urdf_light/` | 目录 | 轻量化版本 URDF/MJCF，文件结构与 `urdf/` 对应 |
 
+**关节限值**
+
+`urdf/` 和 `urdf_light/` 中的 `aiq01_pin.urdf` 均为 25 个驱动自由度提供了力矩和角速度上限。使用 Pinocchio 做关节限幅时，建议加载这两份模型。下表列出单个关节的模型参数，左右两侧相同。
+
+| Pinocchio 关节 | 完整版对应驱动轴 | 力矩上限 (N·m) | 角速度上限 (rad/s) |
+|---|---|---:|---:|
+| `torso_1` | 同名 | 75 | 8.09 |
+| `torso_2/3` | `torso_31/33` | 75 | 12.25 |
+| `*_arm_1/2` | 同名 | 75 | 12.25 |
+| `*_arm_3/4/5` | 同名 | 36 | 9.32 |
+| `*_leg_1/2/4` | 同名 | 130 | 14.66 |
+| `*_leg_3` | 同名 | 90 | 16.44 |
+| `*_leg_5/6` | `*_leg_41/43` | 75 | 12.25 |
+
+完整版 `aiq01.urdf` 按并联机构的电机轴填写限值。简化版的腰和踝采用等效关节，实际并联机构的输出能力随姿态变化。被动关节、并联从动轴和缺少完整限值数据的颈部、耳部保留原值。读取完整版时请按驱动轴名称筛选，避免将零值当作可用的电机参数。
+
+力矩参考 MJCF 的 `gear × ctrlrange`，角速度由模组输出峰值转速换算为 rad/s，再除以外部减速比。两者都是模型峰值，实机控制还需考虑驱动器限流和机械保护。
+
 ---
 
 ### AIQ11 (aiq11_description)
@@ -181,6 +199,8 @@ python3 -m mujoco.viewer --mjcf=aiq11_pro_description/urdf/aiq11_pro.xml
 | `eqr11.urdf` | URDF | ROS标准描述，24个关节、12个驱动自由度 |
 | `eqr11.xml` | MJCF | MuJoCo仿真描述，含EC-A8116/EC-A10020电机参数 |
 
+四腿的 `leg_1 / leg_2 / leg_3` 角速度上限为 14.7 / 14.7 / 9.0 rad/s，力矩上限为 130 / 150 / 245 N·m。膝关节额外减速比为 1.632，模型峰值力矩按 150 × 1.632 ≈ 245 N·m 计算，速度相应除以 1.632。
+
 ---
 
 ### EQR11W 轮式四足 (eqr11w_description)
@@ -208,6 +228,8 @@ python3 -m mujoco.viewer --mjcf=aiq11_pro_description/urdf/aiq11_pro.xml
 | `eqr11w_sensor.xml` | MJCF | 含传感器配置的仿真模型 |
 | `eqr11w_suspended.xml` | MJCF | 悬挂调试场景 |
 | `eqr11w_policy_cameras.xml` | MJCF片段 | 三套场景共用的四路策略相机位姿与内参 |
+
+两份 URDF 的 `leg_1 / leg_2 / leg_3 / wheel` 角速度上限为 14.66 / 14.66 / 8.98 / 15.60 rad/s。三套 MJCF 用关节的 `user[0]` 记录相同数值。控制器需要主动执行限速，MuJoCo 不会自动按该字段限速。
 
 ---
 

@@ -30,25 +30,26 @@
       <geom material="obstacle" condim="3" contype="1" conaffinity="15"/>
     </default>
 
+    <!-- 关节 user[0] 记录速度上限（rad/s），由控制器执行限速。 -->
     <default class="EC-A8116-P1-18">
       <!-- EC-A8116-P1-18: 额定扭矩40Nm, 峰值扭矩130Nm, 减速比18, 重量961g -->
       <!-- 电机级摩擦≈0.025Nm, 摩擦系数=0.025×18=0.45; 粘滞阻尼=0.0007×18²≈0.23 -->
-      <joint damping="0.23" frictionloss="0.45" armature="0.061236"/>
+      <joint damping="0.23" frictionloss="0.45" armature="0.061236" user="14.66"/>
     </default>
     <default class="EC-A10020-P1-12">
       <!-- EC-A10020-P1-12: 额定扭矩50Nm, 峰值扭矩150Nm, 减速比12, 重量1373g, 转子惯量485kg·mm² -->
       <!-- 电机级摩擦≈0.035Nm, 摩擦系数=0.035×12=0.42; 粘滞阻尼=0.001×12²≈0.14 -->
-      <joint damping="0.14" frictionloss="0.42" armature="0.06984"/>
+      <joint damping="0.14" frictionloss="0.42" armature="0.06984" user="14.66"/>
     </default>
     <!-- 膝关节: 在EC-A10020-P1-12基础上额外加了一对齿轮, 减速比1.632, 总减速比=12×1.632=19.584, 反射惯量=485e-6×19.584²=0.186 -->
     <!-- 电机级摩擦≈0.036Nm(含附加齿轮), 摩擦系数=0.036×19.584≈0.7; 粘滞阻尼=0.0013×19.584²≈0.5 -->
     <default class="EC-A10020-P1-12-Knee">
-      <joint damping="0.5" frictionloss="0.7" armature="0.186013"/>
+      <joint damping="0.5" frictionloss="0.7" armature="0.186013" user="8.98"/>
     </default>
     <!-- EC-A6408-P2-25: 额定扭矩20Nm, 峰值扭矩60Nm, 减速比25, 重量625g, 转子惯量62kg·mm² -->
     <!-- 电机级摩擦≈0.015Nm, 摩擦系数=0.015×25=0.38; 粘滞阻尼=0.0004×25²≈0.25 -->
     <default class="EC-A6408-P2-25">
-      <joint damping="0.25" frictionloss="0.38" armature="0.03875"/>
+      <joint damping="0.25" frictionloss="0.38" armature="0.03875" user="15.60"/>
     </default>
 
 
